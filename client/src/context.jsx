@@ -38,7 +38,16 @@ export function AuthProvider({ children }) {
 
 // The cart holds items from one canteen at a time.
 export function CartProvider({ children }) {
-  const [cart, setCart] = useState({ canteen: null, lines: {} });
+  const [cart, setCart] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cart')) || { canteen: null, lines: {} };
+    } catch {
+      return { canteen: null, lines: {} };
+    }
+  });
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }, [cart]);
 
   const add = (canteen, item) =>
     setCart((c) => {

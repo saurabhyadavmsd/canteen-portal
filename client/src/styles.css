@@ -38,3 +38,4 @@ button.link { background: none; color: var(--accent); padding: 0; }
 .dot.nonveg { border-color: var(--red); background: radial-gradient(var(--red) 40%, transparent 45%); }
 .floating { position: fixed; right: 24px; bottom: 24px; background: var(--accent); color: #fff; padding: 12px 18px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
 .right { text-align: right; white-space: nowrap; }
+.actions { display: inline-flex; gap: 8px; }

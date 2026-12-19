@@ -48,7 +48,7 @@ export default function VendorDashboard() {
         <h1>{canteen.name}</h1>
         <button onClick={toggleOpen} className={canteen.isOpen ? 'danger' : ''}>{canteen.isOpen ? 'Close canteen' : 'Open canteen'}</button>
       </div>
-      <p className="muted">{active.length} active orders · {rupees(revenue)} from completed orders</p>
+      <p className="muted">{active.length} active order{active.length === 1 ? '' : 's'} · {rupees(revenue)} from completed orders</p>
       <div className="tabs">
         <button className={tab === 'orders' ? 'active' : ''} onClick={() => setTab('orders')}>Orders</button>
         <button className={tab === 'menu' ? 'active' : ''} onClick={() => setTab('menu')}>Menu</button>
@@ -64,7 +64,7 @@ export default function VendorDashboard() {
               <div className="muted small">{new Date(o.createdAt).toLocaleTimeString()} {o.note && `· “${o.note}”`}</div>
               <ul>{o.items.map((i) => <li key={i.menuItem}>{i.quantity} × {i.name}</li>)}</ul>
               <div className="row"><span>{rupees(o.total)}</span>
-                <span>{(NEXT[o.status] || []).map((s) => (
+                <span className="actions">{(NEXT[o.status] || []).map((s) => (
                   <button key={s} className={`small ${s === 'rejected' ? 'danger' : ''}`} onClick={() => setStatus(o._id, s)}>Mark {s}</button>
                 ))}</span>
               </div>

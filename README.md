@@ -2,6 +2,15 @@
 
 A two-sided campus food ordering web application that connects **consumers** (students and staff) with **vendors** across multiple canteens. Built with **React, Node.js, Express.js and MongoDB**, and packaged with **Docker**.
 
+## Screenshots
+
+| Canteens | Menu |
+|---|---|
+| ![Canteen list](docs/canteens.png) | ![Menu](docs/menu.png) |
+| **Cart** | **Vendor order board** |
+| ![Cart](docs/cart.png) | ![Vendor dashboard](docs/vendor-orders.png) |
+
+
 ## Features
 
 **Consumers**
